@@ -1,15 +1,4 @@
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Flame, Sparkles } from 'lucide-react';
-
-const comfortingMessages = [
-  "Take a deep breath, my love. I'm right here with you.",
-  "You are so much stronger than you think. I believe in you.",
-  "It's okay to feel sad. I love you on your bad days just as much as your good ones.",
-  "I'm wrapping my arms around you right now. Close your eyes and feel it.",
-  "You are safe with me. Always.",
-  "Everything will be okay. We will get through this together."
-];
+import quotes from '../data/quotes.json';
 
 const SadComfortSection = () => {
   const [activeMessage, setActiveMessage] = useState(null);
@@ -17,8 +6,10 @@ const SadComfortSection = () => {
 
   const handleClick = () => {
     setIsExploding(true);
-    const randomMsg = comfortingMessages[Math.floor(Math.random() * comfortingMessages.length)];
-    setActiveMessage(randomMsg);
+    
+    // Choose a random quote from our massive 200+ local JSON library
+    const quote = quotes[Math.floor(Math.random() * quotes.length)];
+    setActiveMessage(quote);
     
     setTimeout(() => {
       setIsExploding(false);
@@ -28,7 +19,7 @@ const SadComfortSection = () => {
   return (
     <section id="comfort" className="relative py-16 md:py-32 px-6 overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-t from-dark-wood via-transparent to-transparent pointer-events-none z-0"></div>
-      
+
       <div className="container mx-auto max-w-3xl relative z-10 flex flex-col items-center text-center">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -72,7 +63,7 @@ const SadComfortSection = () => {
                 transition={{ duration: 0.8, ease: "easeOut" }}
                 className="relative w-full p-10 md:p-16 vintage-scroll border-y-8 border-vintage-gold/80 shadow-[0_20px_50px_rgba(0,0,0,0.8)]"
               >
-                <button 
+                <button
                   onClick={() => setActiveMessage(null)}
                   className="absolute top-4 right-4 text-vintage-ink/50 hover:text-wax-red transition-colors font-garamond italic text-lg"
                 >
@@ -96,7 +87,7 @@ const SadComfortSection = () => {
                   <motion.div
                     key={`spark-${i}`}
                     initial={{ opacity: 1, scale: 0, x: 0, y: 0 }}
-                    animate={{ 
+                    animate={{
                       opacity: 0,
                       scale: Math.random() * 2 + 1,
                       x: (Math.random() - 0.5) * 500,
@@ -113,7 +104,7 @@ const SadComfortSection = () => {
                   <motion.div
                     key={`heart-${i}`}
                     initial={{ opacity: 1, scale: 0, x: 0, y: 0, rotate: 0 }}
-                    animate={{ 
+                    animate={{
                       opacity: 0,
                       scale: Math.random() * 1.5 + 0.5,
                       x: (Math.random() - 0.5) * 600,
@@ -124,7 +115,7 @@ const SadComfortSection = () => {
                     className="absolute text-wax-red opacity-80"
                   >
                     <svg viewBox="0 0 24 24" fill="currentColor" className="w-10 h-10 drop-shadow-lg">
-                      <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                      <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
                     </svg>
                   </motion.div>
                 ))}

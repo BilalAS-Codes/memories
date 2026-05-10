@@ -10,7 +10,7 @@ const memories = [
   },
   {
     id: 2,
-    text: "I remember the first time when I asked you about will you marry me.",
+    text: "I remember the first time when I asked you about will you marry me on 20th October 2019.",
     rotate: 3,
   },
   {
