@@ -1,16 +1,19 @@
+import { useState } from 'react';
 import quotes from '../data/quotes.json';
 
+import { AnimatePresence, motion } from 'framer-motion';
+import { Flame, Sparkles } from 'lucide-react';
 const SadComfortSection = () => {
   const [activeMessage, setActiveMessage] = useState(null);
   const [isExploding, setIsExploding] = useState(false);
 
   const handleClick = () => {
     setIsExploding(true);
-    
+
     // Choose a random quote from our massive 200+ local JSON library
     const quote = quotes[Math.floor(Math.random() * quotes.length)];
     setActiveMessage(quote);
-    
+
     setTimeout(() => {
       setIsExploding(false);
     }, 2000);
